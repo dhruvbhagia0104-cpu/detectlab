@@ -1,0 +1,7 @@
+should_alert:
+  - name: MFA policy deleted
+    events: [{OperationName: "Delete conditional access policy", Result: "success",
+              TargetResources: [{displayName: "Require MFA for admins"}]}]
+should_not_alert:
+  - name: policy updated
+    events: [{OperationName: "Update conditional access policy", Result: "success"}]

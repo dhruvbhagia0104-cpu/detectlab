@@ -1,0 +1,16 @@
+title: High-risk sign-in succeeded
+id: 06fb1d68-36b2-5005-93c7-816523a7b0c2
+status: stable
+description: |
+  Entra ID Protection rated the sign-in as high risk (for example impossible
+  travel, an anonymising IP or leaked credentials) and it still succeeded.
+tags: [attack.initial_access, attack.t1078.004]
+level: high
+logsource: {product: azure, service: signinlogs}
+detection:
+  selection:
+    ResultType: "0"
+    RiskLevelDuringSignIn: high
+  condition: selection
+falsepositives:
+  - Travelling staff using unusual networks

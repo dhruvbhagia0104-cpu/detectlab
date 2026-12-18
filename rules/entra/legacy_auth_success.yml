@@ -1,0 +1,22 @@
+title: Successful sign-in with legacy authentication
+id: 2e706568-b7a1-55b8-a216-bc222d4f9257
+status: stable
+description: |
+  A user signed in successfully through a legacy protocol (IMAP, POP, SMTP AUTH,
+  ActiveSync, "Other clients"). These protocols can't do MFA, so a stolen password
+  is enough; attackers use them to bypass MFA and Conditional Access.
+tags: [attack.initial_access, attack.t1078.004]
+level: medium
+logsource: {product: azure, service: signinlogs}
+detection:
+  selection:
+    ResultType: "0"
+    ClientAppUsed:
+      - Exchange ActiveSync
+      - IMAP4
+      - POP3
+      - Authenticated SMTP
+      - Other clients
+  condition: selection
+falsepositives:
+  - Old printers or scanners sending email with SMTP AUTH

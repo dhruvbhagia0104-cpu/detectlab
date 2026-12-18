@@ -1,0 +1,12 @@
+should_alert:
+  - name: Owner granted on subscription
+    events: [{OperationNameValue: "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE", ActivityStatusValue: "Success",
+              Caller: "contractor@lumenlabs.com",
+              Properties: '{"requestbody":"{\"Properties\":{\"RoleDefinitionId\":\"/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\"}}"}'}]
+should_not_alert:
+  - name: Reader granted
+    events: [{OperationNameValue: "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE", ActivityStatusValue: "Success",
+              Properties: '{"requestbody":"{\"RoleDefinitionId\":\"/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7\"}"}'}]
+  - name: Owner assignment that failed
+    events: [{OperationNameValue: "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE", ActivityStatusValue: "Failure",
+              Properties: "8e3af657-a8ff-443c-a75c-2fe8c4bcb635"}]

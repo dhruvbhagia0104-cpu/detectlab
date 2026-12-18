@@ -1,0 +1,8 @@
+should_alert:
+  - name: high-risk sign-in from Tor exit succeeds
+    events: [{ResultType: "0", RiskLevelDuringSignIn: "high", UserPrincipalName: "dev@lumenlabs.com", IPAddress: "185.220.101.44"}]
+should_not_alert:
+  - name: high-risk sign-in blocked by Conditional Access
+    events: [{ResultType: "53003", RiskLevelDuringSignIn: "high", UserPrincipalName: "dev@lumenlabs.com"}]
+  - name: normal sign-in
+    events: [{ResultType: "0", RiskLevelDuringSignIn: "none", UserPrincipalName: "dev@lumenlabs.com"}]

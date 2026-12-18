@@ -1,0 +1,11 @@
+should_alert:
+  - name: RDP opened to the world
+    events: [{OperationNameValue: "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE", ActivityStatusValue: "Success",
+              Properties: '{"access":"Allow","direction":"Inbound","sourceAddressPrefix":"*","destinationPortRange":"3389"}'}]
+should_not_alert:
+  - name: rule allowing only the office range
+    events: [{OperationNameValue: "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE", ActivityStatusValue: "Success",
+              Properties: '{"access":"Allow","direction":"Inbound","sourceAddressPrefix":"198.51.100.0/24"}'}]
+  - name: deny rule from anywhere
+    events: [{OperationNameValue: "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE", ActivityStatusValue: "Success",
+              Properties: '{"access":"Deny","direction":"Inbound","sourceAddressPrefix":"*"}'}]

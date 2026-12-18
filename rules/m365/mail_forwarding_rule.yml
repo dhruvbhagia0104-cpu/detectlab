@@ -1,0 +1,18 @@
+title: Inbox rule forwards or redirects mail
+id: 6348e543-0b88-5752-8624-4adc9ce69b50
+status: stable
+description: |
+  A mailbox rule was created or changed to forward or redirect messages.
+  After phishing a mailbox, attackers add such rules to keep receiving
+  copies of mail (invoices, password resets) even after the password changes.
+tags: [attack.collection, attack.t1114.003]
+level: medium
+logsource: {product: m365, service: exchange}
+detection:
+  selection:
+    Operation: [New-InboxRule, Set-InboxRule]
+  forwarding:
+    Parameters|contains: [ForwardTo, RedirectTo, ForwardAsAttachmentTo]
+  condition: selection and forwarding
+falsepositives:
+  - Assistants forwarding an executive's mail

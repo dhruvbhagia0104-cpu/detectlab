@@ -1,0 +1,26 @@
+title: MFA fatigue - repeated denied MFA prompts for one user
+id: 33c229d1-5c21-5b06-852e-ebd29898a78f
+status: stable
+description: |
+  A user receives many MFA push requests that fail or are denied in a short time.
+  Attackers who already have the password spam prompts hoping the user approves
+  one just to make them stop (as in the 2022 Uber breach).
+tags: [attack.credential_access, attack.t1621]
+level: high
+correlation:
+  type: event_count
+  rules: [mfa_denied]
+  group-by: [UserPrincipalName]
+  timespan: 10m
+  condition:
+    gte: 5
+falsepositives:
+  - A user with a broken authenticator app retrying several times
+---
+title: Entra MFA request failed or denied
+name: mfa_denied
+logsource: {product: azure, service: signinlogs}
+detection:
+  selection:
+    ResultType: "500121"
+  condition: selection

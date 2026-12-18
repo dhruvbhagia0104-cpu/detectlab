@@ -1,0 +1,8 @@
+should_alert:
+  - name: rundll32 MiniDump of LSASS
+    events: [{EventID: 4688, NewProcessName: "C:\\Windows\\System32\\rundll32.exe",
+              CommandLine: "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\temp\\l.dmp full"}]
+should_not_alert:
+  - name: regular rundll32 use
+    events: [{EventID: 4688, NewProcessName: "C:\\Windows\\System32\\rundll32.exe",
+              CommandLine: "rundll32.exe shell32.dll,Control_RunDLL desk.cpl"}]

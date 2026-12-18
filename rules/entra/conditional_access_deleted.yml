@@ -1,0 +1,16 @@
+title: Conditional Access policy deleted
+id: 425df9f1-3f35-5b34-9fd6-d920730ce8f8
+status: stable
+description: |
+  A Conditional Access policy was deleted. Removing policies that require MFA or
+  block risky sign-ins is a quick way for an attacker to weaken the whole tenant.
+tags: [attack.defense_evasion, attack.t1556.009]
+level: high
+logsource: {product: azure, service: auditlogs}
+detection:
+  selection:
+    OperationName: Delete conditional access policy
+    Result: success
+  condition: selection
+falsepositives:
+  - Planned clean-up of unused policies (should go through change management)

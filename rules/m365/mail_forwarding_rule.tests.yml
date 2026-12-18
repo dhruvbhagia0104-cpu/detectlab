@@ -1,0 +1,8 @@
+should_alert:
+  - name: rule forwards invoices to a free-mail address
+    events: [{Operation: "New-InboxRule", UserId: "finance@lumenlabs.com",
+              Parameters: '[{"Name":"SubjectContainsWords","Value":"invoice"},{"Name":"ForwardTo","Value":"billing-dept@protonmail.com"}]'}]
+should_not_alert:
+  - name: rule that only moves newsletters to a folder
+    events: [{Operation: "New-InboxRule", UserId: "finance@lumenlabs.com",
+              Parameters: '[{"Name":"From","Value":"news@vendor.com"},{"Name":"MoveToFolder","Value":"Newsletters"}]'}]

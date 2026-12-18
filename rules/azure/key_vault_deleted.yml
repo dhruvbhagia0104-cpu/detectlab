@@ -1,0 +1,18 @@
+title: Key Vault deleted
+id: 1872f36d-7325-5fb6-bc5e-8c43e1395af6
+status: stable
+description: |
+  A Key Vault was deleted. Destroying keys and secrets can take services down
+  (or make encrypted data unreadable), and is a typical step in destructive attacks.
+tags: [attack.impact, attack.t1485]
+level: high
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue:
+      - MICROSOFT.KEYVAULT/VAULTS/DELETE
+      - MICROSOFT.KEYVAULT/LOCATIONS/DELETEDVAULTS/PURGE/ACTION
+    ActivityStatusValue: Success
+  condition: selection
+falsepositives:
+  - Tear-down of test environments

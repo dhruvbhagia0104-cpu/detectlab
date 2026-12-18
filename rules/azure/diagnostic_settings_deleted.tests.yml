@@ -1,0 +1,7 @@
+should_alert:
+  - name: diagnostics removed from Key Vault
+    events: [{OperationNameValue: "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE", ActivityStatusValue: "Success",
+              _ResourceId: "/subscriptions/x/resourceGroups/rg-web-prod/providers/Microsoft.KeyVault/vaults/kv-web-prod"}]
+should_not_alert:
+  - name: diagnostics created
+    events: [{OperationNameValue: "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/WRITE", ActivityStatusValue: "Success"}]

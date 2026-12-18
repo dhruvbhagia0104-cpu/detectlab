@@ -1,0 +1,8 @@
+should_alert:
+  - name: IMAP login succeeds
+    events: [{ResultType: "0", ClientAppUsed: "IMAP4", UserPrincipalName: "ops@lumenlabs.com", IPAddress: "91.92.240.11"}]
+should_not_alert:
+  - name: modern browser sign-in
+    events: [{ResultType: "0", ClientAppUsed: "Browser", UserPrincipalName: "ops@lumenlabs.com"}]
+  - name: IMAP attempt blocked
+    events: [{ResultType: "53003", ClientAppUsed: "IMAP4", UserPrincipalName: "ops@lumenlabs.com"}]

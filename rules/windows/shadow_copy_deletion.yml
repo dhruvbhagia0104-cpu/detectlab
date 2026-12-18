@@ -1,0 +1,17 @@
+title: Volume shadow copies deleted
+id: aaee0850-287d-51e0-a6d1-0a5635a87dad
+status: stable
+description: |
+  Shadow copies (Windows' built-in restore points) are deleted. Ransomware does
+  this right before encrypting so victims can't roll files back.
+tags: [attack.impact, attack.t1490]
+level: high
+logsource: {product: windows, category: process_creation}
+detection:
+  vssadmin:
+    CommandLine|contains|all: [vssadmin, delete, shadows]
+  wmic:
+    CommandLine|contains|all: [wmic, shadowcopy, delete]
+  condition: vssadmin or wmic
+falsepositives:
+  - Backup software maintenance (rare on servers, very rare on laptops)

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+/dist/
+!src/detectlab/web/dist/
+.venv/
+web/node_modules/
+_site/
+reports/
+*.md.tmp
+.pytest_cache/
+dist-out/

@@ -1,0 +1,19 @@
+title: Storage account keys listed by a person
+id: 6a3f9b53-255c-5a71-ab9d-a6dfebb403b0
+status: experimental
+description: |
+  Someone retrieved the access keys of a storage account. The keys give full
+  access to all data in it and bypass Entra ID. Services do this all the time,
+  so service principals are excluded and people are flagged.
+tags: [attack.credential_access, attack.t1552]
+level: medium
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
+    ActivityStatusValue: Success
+  person:
+    Caller|contains: "@"
+  condition: selection and person
+falsepositives:
+  - Developers using Storage Explorer with key-based access

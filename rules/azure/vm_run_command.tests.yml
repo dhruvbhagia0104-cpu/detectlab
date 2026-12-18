@@ -1,0 +1,7 @@
+should_alert:
+  - name: RunPowerShellScript on a prod VM
+    events: [{OperationNameValue: "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", ActivityStatusValue: "Accepted",
+              Caller: "ops@lumenlabs.com"}]
+should_not_alert:
+  - name: VM restarted
+    events: [{OperationNameValue: "MICROSOFT.COMPUTE/VIRTUALMACHINES/RESTART/ACTION", ActivityStatusValue: "Success"}]

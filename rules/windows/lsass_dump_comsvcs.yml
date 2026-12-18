@@ -1,0 +1,15 @@
+title: LSASS memory dumped with comsvcs.dll
+id: ffbd7bed-461d-5484-89dd-a65709842ca7
+status: stable
+description: |
+  rundll32 calls comsvcs.dll's MiniDump export, a built-in way to dump the LSASS
+  process and steal password hashes and Kerberos tickets without dropping a tool.
+tags: [attack.credential_access, attack.t1003.001]
+level: critical
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    CommandLine|contains|all: [comsvcs, MiniDump]
+  condition: selection
+falsepositives:
+  - Practically none

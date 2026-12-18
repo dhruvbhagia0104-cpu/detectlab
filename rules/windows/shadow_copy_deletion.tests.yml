@@ -1,0 +1,8 @@
+should_alert:
+  - name: vssadmin quiet delete
+    events: [{EventID: 4688, CommandLine: "vssadmin.exe delete shadows /all /quiet"}]
+  - name: wmic delete
+    events: [{EventID: 4688, CommandLine: "wmic shadowcopy delete"}]
+should_not_alert:
+  - name: listing shadow copies
+    events: [{EventID: 4688, CommandLine: "vssadmin list shadows"}]

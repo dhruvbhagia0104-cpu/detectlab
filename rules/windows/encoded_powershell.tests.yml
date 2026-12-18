@@ -1,0 +1,9 @@
+should_alert:
+  - name: hidden encoded download cradle
+    events: [{EventID: 4688, NewProcessName: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+              CommandLine: "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA",
+              ParentProcessName: "C:\\Windows\\System32\\wscript.exe"}]
+should_not_alert:
+  - name: normal script
+    events: [{EventID: 4688, NewProcessName: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+              CommandLine: "powershell.exe -File C:\\scripts\\backup.ps1"}]

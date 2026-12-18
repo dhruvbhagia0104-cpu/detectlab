@@ -1,0 +1,48 @@
+# Deploys the tested analytics rules to Microsoft Sentinel. Disabled until configured.
+#
+# Setup (once):
+#   1. Create a user-assigned managed identity or app registration with the
+#      "Microsoft Sentinel Contributor" role on the Sentinel resource group only.
+#   2. Add a federated credential trusting ONLY:  repo:<owner>/<repo>:environment:sentinel-prod
+#   3. Create the GitHub environment `sentinel-prod` with required reviewers
+#      and deployment branches limited to `main`.
+#   4. Set repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+#      SENTINEL_RESOURCE_GROUP, SENTINEL_WORKSPACE.
+# This is the setup trustpath reports as "defended": no PR, branch push or new
+# environment can obtain the deploy identity without a reviewer's approval.
+name: Deploy to Sentinel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    environment: sentinel-prod
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -q .
+      - name: Re-run detection tests before deploying
+        run: detectlab test
+      - run: detectlab build -o dist
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy analytics rules
+        run: |
+          az deployment group create \
+            --resource-group "${{ vars.SENTINEL_RESOURCE_GROUP }}" \
+            --template-file dist/sentinel-analytics-rules.json \
+            --parameters workspaceName="${{ vars.SENTINEL_WORKSPACE }}"

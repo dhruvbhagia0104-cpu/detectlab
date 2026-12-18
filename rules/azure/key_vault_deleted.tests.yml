@@ -1,0 +1,8 @@
+should_alert:
+  - name: prod vault deleted
+    events: [{OperationNameValue: "MICROSOFT.KEYVAULT/VAULTS/DELETE", ActivityStatusValue: "Success"}]
+  - name: deleted vault purged
+    events: [{OperationNameValue: "MICROSOFT.KEYVAULT/LOCATIONS/DELETEDVAULTS/PURGE/ACTION", ActivityStatusValue: "Success"}]
+should_not_alert:
+  - name: vault updated
+    events: [{OperationNameValue: "MICROSOFT.KEYVAULT/VAULTS/WRITE", ActivityStatusValue: "Success"}]

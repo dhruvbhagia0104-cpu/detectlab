@@ -1,0 +1,16 @@
+title: Diagnostic settings deleted (logs switched off)
+id: fc752ae9-d4af-5267-8a80-67f248709a04
+status: stable
+description: |
+  Diagnostic settings that ship resource logs to Log Analytics were deleted.
+  Attackers do this to blind the SOC before acting.
+tags: [attack.defense_evasion, attack.t1562.008]
+level: high
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue: MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE
+    ActivityStatusValue: Success
+  condition: selection
+falsepositives:
+  - Decommissioning resources

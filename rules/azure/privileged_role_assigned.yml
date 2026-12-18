@@ -1,0 +1,21 @@
+title: Owner or User Access Administrator role assigned
+id: 9d1c6519-3a07-57f7-970e-331f763c2196
+status: stable
+description: |
+  Someone was granted Owner or User Access Administrator in Azure. Both roles let
+  the holder grant themselves anything, so this is the classic privilege
+  escalation and persistence step after an attacker gets in.
+tags: [attack.privilege_escalation, attack.persistence, attack.t1098.003]
+level: high
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue: MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE
+    ActivityStatusValue: Success
+  privileged_role:
+    Properties|contains:
+      - 8e3af657-a8ff-443c-a75c-2fe8c4bcb635   # Owner
+      - 18d7d88d-d35e-4fb5-a5c3-7773c20a72d9   # User Access Administrator
+  condition: selection and privileged_role
+falsepositives:
+  - Break-glass or onboarding processes (should be rare and approved)

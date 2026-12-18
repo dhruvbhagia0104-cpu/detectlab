@@ -1,0 +1,19 @@
+title: Command run on a VM through Azure Run Command
+id: 5772c134-7bc5-5e32-b36c-bff741262140
+status: stable
+description: |
+  Run Command executes scripts as SYSTEM/root on a VM straight from the Azure
+  control plane, with no network access to the VM needed. Popular with attackers
+  who have Contributor rights.
+tags: [attack.execution, attack.t1651]
+level: medium
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue:
+      - MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
+      - MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE
+    ActivityStatusValue: [Success, Accepted]
+  condition: selection
+falsepositives:
+  - Admins troubleshooting VMs

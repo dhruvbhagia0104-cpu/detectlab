@@ -1,0 +1,23 @@
+title: Network security rule opened to the internet
+id: dcd5b495-ef35-5da7-bd3f-88ed025f74fc
+status: experimental
+description: |
+  An NSG rule was written that allows inbound traffic from any source
+  ("*", "Internet" or 0.0.0.0/0). Often how RDP/SSH gets exposed, by mistake or on purpose.
+tags: [attack.defense_evasion, attack.t1562.007]
+level: medium
+logsource: {product: azure, service: activitylogs}
+detection:
+  selection:
+    OperationNameValue: MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE
+    ActivityStatusValue: Success
+  inbound_allow:
+    Properties|contains|all: ['"access":"Allow"', '"direction":"Inbound"']
+  any_source:
+    Properties|contains:
+      - '"sourceAddressPrefix":"\*"'   # escaped: a literal *, not a wildcard
+      - '"sourceAddressPrefix":"Internet"'
+      - '"sourceAddressPrefix":"0.0.0.0/0"'
+  condition: selection and inbound_allow and any_source
+falsepositives:
+  - Public web front ends on 80/443 (scope the rule to admin ports if this is noisy)
